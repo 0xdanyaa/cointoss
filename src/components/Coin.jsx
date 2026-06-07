@@ -37,38 +37,32 @@ export default function Coin({ flipping, pendingOutcome, result, onClick }) {
   return (
     <div style={{ width: 180, height: 180, position: 'relative' }}>
       <div
-        ref={coinRef}
-        onClick={onClick}
-        role="button"
-        aria-label="Toss coin"
-        tabIndex={0}
-        onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onClick()}
-        style={{
-          width: 180, height: 180, borderRadius: '50%',
-          cursor: 'pointer', userSelect: 'none',
-          display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center', gap: 6,
-          position: 'relative',
-          background: isHeads
-            ? 'radial-gradient(circle at 35% 35%, #fde882, #c8950a 50%, #8a6400)'
-            : 'radial-gradient(circle at 65% 35%, #f0c85a, #b07808 50%, #7a5400)',
-          boxShadow: 'inset -8px -8px 20px rgba(0,0,0,0.3), inset 4px 4px 12px rgba(255,255,255,0.3)',
-        }}
-      >
-        <div style={{ fontSize: '3rem', lineHeight: 1 }}>
-          {isHeads ? '♛' : '✦'}
-        </div>
-        <div style={{
-          fontFamily: 'DM Mono, monospace', fontSize: 10,
-          fontWeight: 700, letterSpacing: '0.18em', color: 'rgba(0,0,0,0.5)',
-        }}>
-          {isHeads ? 'HEADS' : 'TAILS'}
-        </div>
-        <div style={{
-          position: 'absolute', inset: 10, borderRadius: '50%',
-          border: '2.5px solid rgba(255,255,255,0.22)', pointerEvents: 'none',
-        }} />
-      </div>
+  ref={coinRef}
+  onClick={onClick}
+  role="button"
+  aria-label="Toss coin"
+  tabIndex={0}
+  onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onClick()}
+  style={{
+    width: 180, height: 180, borderRadius: '50%',
+    cursor: 'pointer', userSelect: 'none',
+    position: 'relative',
+    overflow: 'hidden',
+    boxShadow: '0 8px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3)',
+  }}
+>
+  <img
+    src={isHeads ? '/heads.png' : '/tails.png'}
+    alt={isHeads ? 'Heads' : 'Tails'}
+    style={{
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      borderRadius: '50%',
+      display: 'block',
+    }}
+  />
+</div>
     </div>
   )
 }
